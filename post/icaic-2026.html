@@ -10,310 +10,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        /* ---------- ICAIC page-specific styles ---------- */
-        .icaic-hero-art {
-            position: absolute;
-            right: 2%;
-            bottom: 0;
-            width: 46%;
-            max-width: 620px;
-            opacity: 0.35;
-            pointer-events: none;
-        }
-        .icaic-hero-art img { width: 100%; display: block; }
-        .icaic-hero .post-hero-content { max-width: 1200px; }
-        .icaic-hero .post-hero-title,
-        .icaic-hero .post-hero-subtitle { max-width: 640px; }
-        .icaic-hero-actions {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-        .icaic-hero .btn-primary {
-            background: #fff;
-            color: var(--color-primary);
-            border-color: #fff;
-        }
-        .icaic-hero .btn-primary:hover { background: rgba(255,255,255,0.88); }
-        .icaic-hero .btn-secondary { color: #fff; border-color: rgba(255,255,255,0.7); }
-        .icaic-hero .btn-secondary:hover { background: #fff; color: var(--color-primary); }
-        .block-content a:not([class]) { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-        .block-content a:not([class]):hover { color: var(--color-accent-light); }
-
-        .block-content h3.sub {
-            font-size: 1.5rem;
-            color: var(--color-primary);
-            margin: 2.5rem 0 1rem;
-        }
-        .block-content ul.plain {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            padding-left: 1.25rem;
-            margin-bottom: 1.5rem;
-        }
-
-        /* When / where facts */
-        .fact-strip {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            background: #fbf5ec;
-            border: 1px solid var(--color-border);
-            border-radius: 14px;
-            margin: 2rem 0;
-        }
-        .fact {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1.4rem 1.6rem;
-        }
-        .fact:nth-child(even) { border-left: 1px solid var(--color-border); }
-        .fact:nth-child(n+3) { border-top: 1px solid var(--color-border); }
-        .fact svg { width: 38px; height: 38px; flex-shrink: 0; color: var(--color-primary); }
-        .fact-label {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--color-text-light);
-            margin-bottom: 0.2rem;
-        }
-        .fact-value {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--color-primary);
-            line-height: 1.2;
-        }
-
-        /* Two events */
-        .event-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-        .event-card {
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-        .event-card img {
-            display: block;
-            width: 100%;
-            background: #fbf5ec;
-            border-bottom: 1px solid var(--color-border);
-            padding: 1.25rem 1.5rem 0;
-        }
-        .event-card-body { padding: 1.5rem 1.75rem 1.75rem; }
-        .event-tag {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--color-text-light);
-        }
-        .event-card h3 {
-            font-size: 1.6rem;
-            color: var(--color-primary);
-            margin: 0.25rem 0 0.5rem;
-        }
-        .event-card p { font-size: 1.1rem !important; margin: 0 !important; color: var(--color-text-light) !important; }
-
-        /* Topic grid */
-        .topic-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-            margin: 2rem 0;
-        }
-        .topic {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            padding: 1rem 1.25rem;
-            font-weight: 600;
-            color: var(--color-primary);
-            font-size: 1.1rem;
-            line-height: 1.3;
-        }
-        .topic svg { width: 40px; height: 40px; flex-shrink: 0; color: var(--color-primary); }
-
-        /* Why apply */
-        .why-grid .feature-card p { font-size: 1.1rem; }
-        .why-grid .feature-icon { color: var(--color-primary); }
-
-        /* Process timeline */
-        .process {
-            position: relative;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.25rem;
-            margin: 2.5rem 0 1rem;
-            list-style: none;
-            padding: 0;
-        }
-        .process::before {
-            content: "";
-            position: absolute;
-            top: 36px;
-            left: 12%;
-            right: 12%;
-            border-top: 2px dashed var(--color-accent-light);
-            z-index: 0;
-        }
-        .process li { position: relative; z-index: 1; text-align: center; }
-        .process-icon {
-            width: 72px;
-            height: 72px;
-            margin: 0 auto 1rem;
-            border-radius: 50%;
-            background: var(--color-background);
-            border: 2px solid var(--color-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--color-primary);
-        }
-        .process-icon svg { width: 36px; height: 36px; }
-        .process-step {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--color-text-light);
-            letter-spacing: 0.06em;
-        }
-        .process h4 { font-size: 1.2rem; color: var(--color-primary); margin: 0.2rem 0 0.25rem; }
-        .process-date { font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-text-light); }
-
-        .stage {
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 2rem 2.25rem;
-            margin-top: 1.5rem;
-        }
-        .stage h3 {
-            display: flex;
-            align-items: baseline;
-            gap: 0.75rem;
-            font-size: 1.5rem;
-            color: var(--color-primary);
-            margin-bottom: 0.75rem;
-        }
-        .stage h3 span {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--color-text-light);
-        }
-        .stage p, .stage li { font-size: 1.15rem !important; line-height: 1.7; }
-        .stage p { margin-bottom: 1rem !important; }
-        .stage ul { padding-left: 1.25rem; margin-bottom: 1rem; }
-        .stage ul:last-child, .stage p:last-child { margin-bottom: 0 !important; }
-
-        .split-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.25rem;
-            margin-top: 1rem;
-        }
-        .split-grid > div {
-            background: var(--color-background);
-            border-radius: 8px;
-            padding: 1.25rem 1.5rem;
-            border: 1px solid var(--color-border);
-        }
-        .split-grid h4 { font-size: 1.15rem; color: var(--color-primary); margin-bottom: 0.4rem; }
-        .split-grid p { font-size: 1.05rem !important; margin: 0 !important; color: var(--color-text-light) !important; }
-
-        /* Eligibility checklist */
-        .checklist { list-style: none; padding: 0; margin: 1.5rem 0; }
-        .checklist li {
-            position: relative;
-            padding: 0.9rem 0 0.9rem 2.75rem;
-            border-bottom: 1px solid var(--color-border);
-            font-size: 1.2rem;
-            line-height: 1.6;
-        }
-        .checklist li:last-child { border-bottom: none; }
-        .checklist li::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 1.05rem;
-            width: 1.5rem;
-            height: 1.5rem;
-            border: 2px solid var(--color-primary);
-            border-radius: 6px;
-            background: no-repeat center / 70% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23353535' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5 L6.5 12 L13 4.5'/%3E%3C/svg%3E");
-        }
-        .note {
-            font-size: 1.05rem !important;
-            color: var(--color-text-light) !important;
-            border-left: 3px solid var(--color-accent-light);
-            padding-left: 1rem;
-        }
-
-        /* FAQ */
-        .faq details {
-            border-bottom: 1px solid var(--color-border);
-            padding: 1.1rem 0;
-        }
-        .faq summary {
-            cursor: pointer;
-            list-style: none;
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--color-primary);
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-        .faq summary::-webkit-details-marker { display: none; }
-        .faq summary::after { content: "+"; font-family: var(--font-mono); color: var(--color-text-light); }
-        .faq details[open] summary::after { content: "\2212"; }
-        .faq details p { font-size: 1.15rem !important; margin: 0.75rem 0 0 !important; color: var(--color-text-light) !important; }
-
-        .placeholder {
-            background: #fff3cd;
-            border-radius: 3px;
-            padding: 0 0.25em;
-            font-family: var(--font-mono);
-            font-size: 0.85em;
-            color: #6b5200;
-        }
-        .cta-section .placeholder { background: rgba(255,255,255,0.2); color: #fff; }
-
-
-        @media (max-width: 768px) {
-            .icaic-hero { padding-top: 9.5rem; }
-            .icaic-hero-art { position: static; width: 100%; opacity: 0.3; margin-top: 2rem; }
-            .icaic-hero-actions .btn-primary,
-            .icaic-hero-actions .btn-secondary { width: 100%; justify-content: center; }
-            .event-grid, .split-grid { grid-template-columns: 1fr; }
-            .fact-strip { grid-template-columns: 1fr; }
-            .fact { padding: 1rem 1.25rem; }
-            .fact:nth-child(even) { border-left: none; }
-            .fact + .fact { border-top: 1px solid var(--color-border); }
-            .fact-value { font-size: 1.15rem; }
-            .topic-grid { grid-template-columns: 1fr 1fr; }
-            .process { grid-template-columns: 1fr; gap: 1.5rem; }
-            .process::before { top: 0; bottom: 0; left: 35px; right: auto; border-top: none; border-left: 2px dashed var(--color-accent-light); }
-            .process li { display: grid; grid-template-columns: 72px 1fr; column-gap: 1rem; text-align: left; align-items: center; }
-            .process-icon { margin: 0; grid-row: span 3; }
-            .stage { padding: 1.5rem; }
-        }
-        @media (max-width: 480px) {
-            .topic-grid { grid-template-columns: 1fr; }
-        }
-    </style>
 </head>
 <body>
+    <!-- Sketch filter for the feature icons: makes their lines wobble like a pen drawing -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <filter id="icon-sketch" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
     <!-- Navigation -->
     <nav class="nav-container">
         <div class="nav-content">
@@ -329,7 +34,7 @@
     </nav>
 
     <!-- Hero Banner -->
-    <section class="post-hero icaic-hero">
+    <section class="post-hero post-hero--wide">
         <div class="post-hero-content">
             <div class="post-meta">
                 <span class="post-category">Opportunity</span>
@@ -337,12 +42,12 @@
             </div>
             <h1 class="post-hero-title">Compete at ICAIC 2026 in Singapore</h1>
             <p class="post-hero-subtitle">The Department of Computer Science is looking for three undergraduate students to compete at the International Collegiate AI Contest.</p>
-            <div class="icaic-hero-actions">
+            <div class="post-hero-actions">
                 <a href="#apply" class="btn-primary">Apply now</a>
                 <a href="#process" class="btn-secondary">How selection works</a>
             </div>
         </div>
-        <div class="icaic-hero-art" aria-hidden="true">
+        <div class="post-hero-art post-hero-art--wide" aria-hidden="true">
             <img src="../assets/icaic/hero-skyline.svg" alt="">
         </div>
     </section>
@@ -620,15 +325,21 @@
             </section>
 
             <!-- CTA -->
-            <section class="cta-section" id="apply">
-                <div class="cta-content">
+
+            <!-- Closing band: getting started + call to action, full width like the header -->
+            <section class="post-finale" id="apply">
+                <div class="post-finale-inner">
+                    <aside class="finale-cta">
+                        <div class="cta-content">
                     <h2>Interested?</h2>
                     <p>Fill out the application form by <strong>Friday, October 9</strong>. We'll be in touch with details about the qualifier.</p>
                     <div class="cta-buttons">
                         <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=JsKqeAMvTUuQN7RtVsVSEAEWR_u79YJLn34C_H60BXpUQlI1TU5XNks0SkxZN1lEOFhINU1PSzJWNy4u" class="btn-primary" target="_blank" rel="noopener">Fill out the application form</a>
                         <a href="https://icaic.sg/index.php" class="btn-secondary">Visit the ICAIC website</a>
                     </div>
-                    <p style="margin: 1.5rem 0 0; font-size: 1rem;">Questions? Email <a href="mailto:chandra@cs.toronto.edu" style="color:#fff;">chandra@cs.toronto.edu</a></p>
+                    <p class="cta-note">Questions? Email <a href="mailto:chandra@cs.toronto.edu">chandra@cs.toronto.edu</a></p>
+                        </div>
+                    </aside>
                 </div>
             </section>
 

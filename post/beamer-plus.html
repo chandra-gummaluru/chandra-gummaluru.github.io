@@ -9,86 +9,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        /* ---------- Beamer+ page-specific styles ---------- */
-        .bp-hero-art {
-            position: absolute;
-            right: 3%;
-            top: 7.5rem;
-            bottom: 1.5rem;
-            opacity: 0.35;
-            pointer-events: none;
-        }
-        .bp-hero-art img { height: 100%; width: auto; display: block; }
-
-        .hiw-intro { font-size: 1.25rem; }
-        .hiw-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            align-items: center;
-            margin: 3rem 0;
-        }
-        .hiw-row:nth-of-type(even) .hiw-art { order: 2; }
-        .hiw-art {
-            background: #fbf5ec;
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 1.25rem;
-        }
-        .hiw-art img { display: block; width: 100%; }
-        .hiw-step {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--color-text-light);
-        }
-        .block-content .hiw-text h3 {
-            font-size: 1.75rem;
-            color: var(--color-primary);
-            margin: 0.25rem 0 0.75rem;
-        }
-        .block-content .hiw-text p { font-size: 1.15rem; margin-bottom: 1rem; }
-        .block-content .hiw-text p:last-child { margin-bottom: 0; }
-        .hiw-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
-        .hiw-tags span {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            border: 1px solid var(--color-border);
-            background: var(--color-surface);
-            border-radius: 999px;
-            padding: 0.2rem 0.7rem;
-            color: var(--color-secondary);
-        }
-        .block-content .hiw-note {
-            font-size: 1rem;
-            color: var(--color-text-light);
-            border-left: 3px solid var(--color-accent-light);
-            padding-left: 0.9rem;
-        }
-        .block-content a:not([class]) { color: var(--color-primary); text-underline-offset: 3px; }
-        .block-content a:not([class]):hover { color: var(--color-accent-light); }
-
-        @media (max-width: 768px) {
-            .bp-hero-art { position: static; opacity: 0.3; margin-top: 2rem; }
-            .bp-hero-art img { width: 100%; height: auto; }
-            .post-hero { padding-top: 9.5rem; }
-            .hiw-row { grid-template-columns: 1fr; gap: 1.25rem; margin: 2.5rem 0; }
-            .hiw-row:nth-of-type(even) .hiw-art { order: 0; }
-        }
-    </style>
 </head>
 <body>
+    <!-- Sketch filter for the feature icons: makes their lines wobble like a pen drawing -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <filter id="icon-sketch" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
     <!-- Navigation -->
     <nav class="nav-container">
         <div class="nav-content">
             <a href="../index.html" class="logo">Chandra Gummaluru</a>
             <div class="nav-links">
                 <a href="../index.html" class="nav-link">Home</a>
-                <a href="../teaching.html" class="nav-link">Teaching</a>
+                <a href="../teaching.html" class="nav-link active">Teaching</a>
                 <a href="../research.html" class="nav-link">Research</a>
-                <a href="../projects.html" class="nav-link active">Projects</a>
+                <a href="../projects.html" class="nav-link">Projects</a>
                 <a href="../blog.html" class="nav-link">Blog</a>
             </div>
         </div>
@@ -104,7 +42,7 @@
             <h1 class="post-hero-title">Beamer+</h1>
             <p class="post-hero-subtitle">Interactive Presentations</p>
         </div>
-        <div class="bp-hero-art" aria-hidden="true">
+        <div class="post-hero-art" aria-hidden="true">
             <img src="../assets/beamer-plus/hero-art.svg" alt="">
         </div>
     </section>
@@ -116,7 +54,7 @@
             <!-- Introduction -->
             <section class="content-block">
                 <div class="block-content">
-                    <p style="font-size: 1.25rem; line-height: 1.8;">
+                    <p class="lead">
                         As someone who teaches and presents technical topics often, I found myself limited by the static nature of traditional LaTeX slides. I wanted a way to create a more dynamic experience that would allow me to seamlessly integrate videos, audio, and interactive widgets, while maintaining the beautiful typesetting of LaTeX. That's why I created <strong>Beamer+</strong>.
                     </p>
                 </div>
@@ -133,7 +71,7 @@
             <!-- Feature Grid -->
             <section class="feature-grid">
                 <div class="feature-card">
-                    <div class="feature-icon"><svg><use href="../assets/icons.svg#icon-video"/></svg></div>
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/> <path d="M16 10l6-4v12l-6-4v-4z"/></svg></div>
                     <h3>Embedded Media Support</h3>
                     <p>Seamlessly insert videos, 3D models, and audio directly into your slides.</p>
                 </div>
@@ -143,12 +81,12 @@
                     <p>Show your slides side by side with a live widget, website, or video, without ever leaving the presentation.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><svg><use href="../assets/icons.svg#icon-pencil"/></svg></div>
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div>
                     <h3>Annotation Tools</h3>
                     <p>Draw, highlight, and mark up content during your presentation.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><svg><use href="../assets/icons.svg#icon-puzzle"/></svg></div>
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 2 12.001c0-.617.236-1.234.706-1.704L4.23 8.774c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.007a2.501 2.501 0 1 0 3.259-3.259c-.479-.196-.93-.558-1.007-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12.004 2c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.878.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.968 1.02z"/></svg></div>
                     <h3>Custom Widgets</h3>
                     <p>Add custom interactive widgets to enhance presentations even further.</p>
                 </div>
@@ -161,11 +99,11 @@
             </section>
 
             <!-- Video Demo -->
-            <section class="content-block" style="text-align: center;">
-                <video width="100%" autoplay loop muted playsinline style="border: 2px solid var(--color-border); border-radius: 12px; max-width: 900px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
+            <section class="content-block media-block">
+                <video width="100%" autoplay loop muted playsinline class="media-frame">
                     <source src="../assets/beamer_plus_demo.mp4" type="video/mp4">
                 </video>
-                <p style="margin-top: 1rem; color: var(--color-text-light); font-style: italic;">
+                <p class="media-caption">
                     See Beamer+ in action with embedded media and annotations
                 </p>
             </section>
@@ -217,48 +155,30 @@
                 </div>
             </section>
 
-            <!-- Getting Started -->
-            <section class="content-block alt-block">
-                <div class="block-icon"><svg><use href="../assets/icons.svg#icon-rocket"/></svg></div>
-                <div class="block-content">
-                    <h2>Getting Started</h2>
-                    <p>There are two ways to start using Beamer+:</p>
-
-                    <div class="step-list" style="margin-top: 1.5rem;">
-                        <div class="step-item">
-                            <div class="step-number">1</div>
-                            <div class="step-content">
-                                <h4>Try the Live Demo</h4>
-                                <p>The quickest way to see Beamer+ in action. Visit <a href="https://beamer.changapp.net">beamer.changapp.net</a> in your browser. There's nothing to install.</p>
+            <!-- Closing band: one "get started" section, full width like the header -->
+            <section class="post-finale">
+                <div class="post-finale-inner">
+                    <div class="finale-head">
+                        <h2>Get Started with Beamer+</h2>
+                        <p class="finale-lead">Ready to enhance your presentations?</p>
+                    </div>
+                    <div class="finale-paths">
+                        <div class="finale-path">
+                            <div class="finale-path-title"><span class="step-number">1</span><h3>Try the Live Demo</h3></div>
+                            <p>The quickest way to see Beamer+ in action. Open the demo in your browser. There's nothing to install.</p>
+                            <div class="finale-actions">
+                                <a href="https://beamer.changapp.net" class="btn-primary">Try the Demo</a>
                             </div>
                         </div>
-                        <div class="step-item">
-                            <div class="step-number">2</div>
-                            <div class="step-content">
-                                <h4>Run Your Own Server</h4>
-                                <p>Download the latest source code from the <a href="https://github.com/chandra-gummaluru/beamer-plus">GitHub repository</a> and follow the setup instructions to start your own Beamer+ server.</p>
+                        <div class="finale-path">
+                            <div class="finale-path-title"><span class="step-number">2</span><h3>Run Your Own Server</h3></div>
+                            <p>Download the latest source code from the GitHub repository and follow the setup instructions to start your own Beamer+ server.</p>
+                            <div class="finale-actions">
+                                <a href="https://github.com/chandra-gummaluru/beamer-plus" class="btn-secondary">View on GitHub</a>
                             </div>
                         </div>
                     </div>
-                </div>
-            </section>
-
-
-            <!-- Call to Action -->
-            <section class="cta-section">
-                <div class="cta-content">
-                    <h2>Try Beamer+</h2>
-                    <p>Ready to enhance your presentations?</p>
-                    <div class="cta-buttons">
-                        <a href="https://github.com/chandra-gummaluru/beamer-plus" class="btn-primary">View on GitHub</a>
-                        <a href="https://beamer.changapp.net" class="btn-secondary">Try Demo</a>
-                    </div>
-                    <p style="margin-top: 2rem; font-size: 1rem;">
-                        Try the live demo to see Beamer+ in action, or check out the open-source project on GitHub to run it yourself.
-                    </p>
-                    <p style="margin-top: 1rem; font-size: 1rem;">
-                        Got a feature in mind? I'd love to hear it. Reach out anytime!
-                    </p>
+                    <p class="finale-foot">Got a feature in mind? I'd love to hear it. Reach out anytime!</p>
                 </div>
             </section>
         </div>

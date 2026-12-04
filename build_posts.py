@@ -68,7 +68,7 @@ def md_inline(text):
     """Inline Markdown: escape HTML, then apply links/bold/italic/code."""
     text = html.escape(text)
     text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)",
-                  r'<img src="\2" alt="\1" style="max-width:100%;border-radius:8px;">', text)
+                  r'<img src="\2" alt="\1" class="inline-img">', text)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
@@ -102,13 +102,10 @@ def md_to_html(body):
         if re.match(r"^!\[[^\]]*\]\([^)]+\)$", stripped):
             m2 = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
             alt, src = m2.group(1), m2.group(2)
-            fig = ['<figure style="margin:0;">',
-                   f'<img src="{src}" alt="{html.escape(alt)}" '
-                   'style="width:100%;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.1);">']
+            fig = ['<figure class="post-figure">',
+                   f'<img src="{src}" alt="{html.escape(alt)}">']
             if alt:
-                fig.append('<figcaption style="margin-top:0.75rem;font-size:0.95rem;'
-                           'color:var(--color-text-light);text-align:center;'
-                           f'font-style:italic;">{html.escape(alt)}</figcaption>')
+                fig.append(f'<figcaption>{html.escape(alt)}</figcaption>')
             fig.append("</figure>")
             out.append("\n".join(fig))
             i += 1
@@ -189,11 +186,6 @@ def build_post_page(meta, body_html):
             </div>
             <h1 class="post-hero-title">{title}</h1>
             {subtitle_html}
-        </div>
-        <div class="post-hero-graphic">
-            <div class="graphic-circle"></div>
-            <div class="graphic-square"></div>
-            <div class="graphic-triangle"></div>
         </div>
     </section>
 

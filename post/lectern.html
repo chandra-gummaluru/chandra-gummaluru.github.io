@@ -9,100 +9,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        /* ---------- Lectern page-specific styles (mirrors the Beamer+ page) ---------- */
-        .bp-hero-art {
-            position: absolute;
-            right: 3%;
-            top: 7.5rem;
-            bottom: 1.5rem;
-            opacity: 0.35;
-            pointer-events: none;
-        }
-        .bp-hero-art img { height: 100%; width: auto; display: block; }
-
-        .feature-icon svg {
-            width: 28px; height: 28px;
-            fill: none; stroke: currentColor; stroke-width: 2;
-            stroke-linecap: round; stroke-linejoin: round;
-        }
-
-        .hiw-intro { font-size: 1.25rem; }
-        .hiw-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            align-items: center;
-            margin: 3rem 0;
-        }
-        .hiw-row:nth-of-type(even) .hiw-art { order: 2; }
-        .hiw-art {
-            background: #fbf5ec;
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 1.25rem;
-        }
-        .hiw-art img { display: block; width: 100%; }
-        .hiw-step {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--color-text-light);
-        }
-        .block-content .hiw-text h3 {
-            font-size: 1.75rem;
-            color: var(--color-primary);
-            margin: 0.25rem 0 0.75rem;
-        }
-        .block-content .hiw-text p { font-size: 1.15rem; margin-bottom: 1rem; }
-        .block-content .hiw-text p:last-child { margin-bottom: 0; }
-        .block-content a:not([class]) { color: var(--color-primary); text-underline-offset: 3px; }
-        .block-content a:not([class]):hover { color: var(--color-accent-light); }
-
-        .lt-shot {
-            display: block;
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            border: 2px solid var(--color-border);
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-        }
-        .step-content { min-width: 0; }
-        .lt-code {
-            display: block;
-            max-width: 100%;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            margin-top: 0.75rem;
-            overflow-x: auto;
-            white-space: pre;
-        }
-
-        @media (max-width: 768px) {
-            .bp-hero-art { position: static; opacity: 0.3; margin-top: 2rem; }
-            .bp-hero-art img { width: 100%; height: auto; }
-            .post-hero { padding-top: 9.5rem; }
-            .hiw-row { grid-template-columns: 1fr; gap: 1.25rem; margin: 2.5rem 0; }
-            .hiw-row:nth-of-type(even) .hiw-art { order: 0; }
-        }
-    </style>
 </head>
 <body>
+    <!-- Sketch filter for the feature icons: makes their lines wobble like a pen drawing -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <filter id="icon-sketch" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
     <!-- Navigation -->
     <nav class="nav-container">
         <div class="nav-content">
             <a href="../index.html" class="logo">Chandra Gummaluru</a>
             <div class="nav-links">
                 <a href="../index.html" class="nav-link">Home</a>
-                <a href="../teaching.html" class="nav-link">Teaching</a>
+                <a href="../teaching.html" class="nav-link active">Teaching</a>
                 <a href="../research.html" class="nav-link">Research</a>
-                <a href="../projects.html" class="nav-link active">Projects</a>
+                <a href="../projects.html" class="nav-link">Projects</a>
                 <a href="../blog.html" class="nav-link">Blog</a>
             </div>
         </div>
@@ -118,7 +42,7 @@
             <h1 class="post-hero-title">Lectern</h1>
             <p class="post-hero-subtitle">Every course, from the first lecture to the final mark</p>
         </div>
-        <div class="bp-hero-art" aria-hidden="true">
+        <div class="post-hero-art" aria-hidden="true">
             <img src="../assets/lectern/hero-art.svg" alt="">
         </div>
     </section>
@@ -130,7 +54,7 @@
             <!-- Introduction -->
             <section class="content-block">
                 <div class="block-content">
-                    <p style="font-size: 1.25rem; line-height: 1.8;">
+                    <p class="lead">
                         Every term, I found myself running each course out of five different places: a course website, a spreadsheet of marks, a folder of LaTeX exams, an inbox full of "I missed the midterm" emails, and a syllabus that was supposed to agree with all of them. Moving a single due date meant updating it in four places, and students always noticed the one I missed. I wanted one place where all of it lived together and stayed in agreement. That's why I created <strong>Lectern</strong>.
                     </p>
                 </div>
@@ -149,37 +73,53 @@
                 <div class="feature-card">
                     <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><path d="M6 13h5M6 16h3M14 13h4v3h-4z"/></svg></div>
                     <h3>A Course Page That Builds Itself</h3>
-                    <p>Add your weeks, activities and announcements, and Lectern publishes a clean course website that opens on <em>This week</em>.</p>
+                    <p>Add your weeks, activities and announcements, and Lectern turns them into a course website that opens on <em>This week</em>. Cancel or move a class on the calendar and announce it in the same step.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="12" width="3" height="8"/><rect x="10.5" y="6" width="3" height="14"/><rect x="16" y="9" width="3" height="11"/></svg></div>
                     <h3>A Gradebook That Knows Your Syllabus</h3>
-                    <p>Weights, "best 7 of 8", makeups and passing rules are built in, and the marking scheme shows up on your course page automatically.</p>
+                    <p>Weights, "best 4 of 5", makeups and passing rules are built in. The marking scheme shows up on your course page, and students see each mark once you release it.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
                     <h3>Exams Written Where They're Graded</h3>
-                    <p>Write tests and assignments right inside an evaluation, with versions and answer keys. Their marks feed straight into the gradebook.</p>
+                    <p>Write tests and assignments in the Exam Builder, on the page as it prints. The Student Copy, Answer Key and Marking Guide come from the same script, and its marks feed the gradebook.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 11l2 2 4-4"/></svg></div>
-                    <h3>Accommodations and Teaching Teams</h3>
-                    <p>Students request accommodations from the course page, and you approve them in one click. TAs can enter marks without touching your setup.</p>
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 12l2.5 2.5L16 9"/></svg></div>
+                    <h3>Marked from the Scans</h3>
+                    <p>Upload the scanned booklets after a test. Lectern marks the multiple choice, true or false and number answers, finds whose booklet each is, and asks you only about the ones it isn't sure of.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg></div>
+                    <h3>Accommodations and Sessions</h3>
+                    <p>Students request an accommodation from the course page, and you approve or reject it in one place. Give a test extra sessions for some sections or for accommodations, and students are emailed when and where.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg></div>
+                    <h3>Teaching Teams and Student Teams</h3>
+                    <p>Add instructors and TAs: TAs can enter marks without changing your setup. Put students in teams, or let them form their own, and enter one mark for a whole team.</p>
                 </div>
             </section>
 
             <section class="content-block">
                 <div class="block-content">
-                    <p>With Lectern, your course website, marks and exams can't drift apart. Change a due date or a weight once and every page that shows it is already up to date, from the first lecture to the final mark.</p>
+                    <p>With Lectern, your course website, marks and exams can't drift apart. Change a due date or a weight once and every page that shows it is already up to date, from the first lecture to the final mark. Next term, export the offering and import it as a new one, with every date moved along.</p>
                 </div>
             </section>
 
-            <!-- Screenshot -->
-            <section class="content-block" style="text-align: center;">
-                <img class="lt-shot" src="../assets/lectern/lectern-offering.jpg" alt="A course offering in Lectern: announcements, activities, evaluations, gradebook, accommodations and discussions, all in one place">
-                <p style="margin-top: 1rem; color: var(--color-text-light); font-style: italic;">
-                    One course offering in Lectern: everything for the term, in one place
-                </p>
+            <!-- Screenshots, side by side -->
+            <section class="content-block">
+                <div class="shot-pair">
+                    <figure class="post-figure">
+                        <img class="post-shot" src="../assets/lectern/lectern-offering.jpg" alt="A course offering in Lectern: announcements, activities, evaluations, gradebook, accommodations, remark requests, discussions and the course page, with the course calendar below">
+                        <figcaption>One course offering: everything for the term, in one place</figcaption>
+                    </figure>
+                    <figure class="post-figure">
+                        <img class="post-shot" src="../assets/lectern/lectern-gradebook.jpg" alt="Lectern's gradebook: quizzes, assignments and tests for each student, with their course grade, the class average and median">
+                        <figcaption>The gradebook, with the whole class at a glance</figcaption>
+                    </figure>
+                </div>
             </section>
 
             <!-- How It Works -->
@@ -193,8 +133,7 @@
                         <div class="hiw-text">
                             <div class="hiw-step">Step 1</div>
                             <h3>Set up your course</h3>
-                            <p>Add a course offering, then lay out its weeks and its evaluations, including weights, due dates, "best N of M", makeups and what happens when something is missed.</p>
-                            <p>Each evaluation lands in the week it's due, and the marking scheme writes itself.</p>
+                            <p>Add a course offering, or import last term's and let Lectern move the dates. Lay out its weeks and its evaluations: weights, due dates, "best N of M", makeups and what happens when something is missed. Each evaluation lands in the week it's due, and the marking scheme writes itself.</p>
                         </div>
                     </div>
 
@@ -203,18 +142,16 @@
                         <div class="hiw-text">
                             <div class="hiw-step">Step 2</div>
                             <h3>Bring in your class and your team</h3>
-                            <p>Import your class list straight from a <strong>Quercus</strong> or <strong>ACORN</strong> export. Then invite your co-instructors and TAs by email.</p>
-                            <p>Instructors can do everything you can. TAs can see the gradebook and enter marks, but can't change the course setup.</p>
+                            <p>Import your class list straight from a <strong>Quercus</strong> or <strong>ACORN</strong> export, then invite your co-instructors and TAs by email. Instructors can do everything you can; TAs can see the gradebook and enter marks, but can't change the course setup.</p>
                         </div>
                     </div>
 
                     <div class="hiw-row">
-                        <div class="hiw-art"><img src="../assets/lectern/step-share.svg" alt="The course page in a browser, with tabs marked public or signed-in only, and the same page on a phone"></div>
+                        <div class="hiw-art"><img src="../assets/lectern/step-share.svg" alt="The course page in a browser and on a phone"></div>
                         <div class="hiw-text">
                             <div class="hiw-step">Step 3</div>
                             <h3>Share your course page</h3>
-                            <p>Your course page has tabs for <em>This week</em>, <em>Announcements</em>, <em>Activities</em>, <em>Evaluations</em> and <em>About</em>. You choose which are public and which need a sign-in. Students sign in with their email and a one-time code, so there's no password to forget.</p>
-                            <p>Send students the link, or embed the page in Quercus. It works just as well on a phone.</p>
+                            <p>The course page has <em>This week</em>, announcements, activities, evaluations and what the course is about. Only your students and teaching team can see it, signed in with their email and a one-time code, so there's no password to forget. Send them the link, or embed it in Quercus.</p>
                         </div>
                     </div>
 
@@ -222,66 +159,53 @@
                         <div class="hiw-art"><img src="../assets/lectern/step-grade.svg" alt="The gradebook with a grade distribution, and an accommodation request being approved"></div>
                         <div class="hiw-text">
                             <div class="hiw-step">Step 4</div>
-                            <h3>Teach, mark and keep up</h3>
-                            <p>Enter or upload marks and watch every student's course grade, the class average and the distribution update as you go. Accommodation requests arrive in one list, and approving or rejecting one emails the student for you.</p>
-                            <p>Every save keeps the earlier version, so a mistake is never permanent.</p>
+                            <h3>Teach, test and mark</h3>
+                            <p>Write each test in the Exam Builder, print numbered booklets, and upload the scans afterwards to have them marked. Watch every student's course grade, the class average and the distribution update as marks come in. Every save keeps the earlier version, so a mistake is never permanent.</p>
                         </div>
                     </div>
-
                 </div>
             </section>
 
-            <!-- Gradebook screenshot -->
-            <section class="content-block" style="text-align: center;">
-                <img class="lt-shot" src="../assets/lectern/lectern-gradebook.jpg" alt="Lectern's gradebook: each student's course grade, with the class average, median and distribution">
-                <p style="margin-top: 1rem; color: var(--color-text-light); font-style: italic;">
-                    The gradebook, with the whole class at a glance
-                </p>
+            <!-- Exam screenshots, side by side -->
+            <section class="content-block">
+                <div class="shot-pair">
+                    <figure class="post-figure">
+                        <img class="post-shot" src="../assets/lectern/lectern-exam-builder.jpg" alt="The Exam Builder: a midterm's cover page as it prints, with the exam's outline of ten questions in a side panel">
+                        <figcaption>The Exam Builder: the test as it prints</figcaption>
+                    </figure>
+                    <figure class="post-figure">
+                        <img class="post-shot" src="../assets/lectern/lectern-exam-marker.jpg" alt="The Exam Marker: ten of thirty booklets scanned, matched to students, and questions marked by Lectern, with a few left to check">
+                        <figcaption>Marking from the scans, a question at a time</figcaption>
+                    </figure>
+                </div>
             </section>
 
-            <!-- Getting Started -->
-            <section class="content-block alt-block">
-                <div class="block-icon"><svg><use href="../assets/icons.svg#icon-rocket"/></svg></div>
-                <div class="block-content">
-                    <h2>Getting Started</h2>
-                    <p>There are two ways to start using Lectern:</p>
-
-                    <div class="step-list" style="margin-top: 1.5rem;">
-                        <div class="step-item">
-                            <div class="step-number">1</div>
-                            <div class="step-content">
-                                <h4>Teaching at U of T? Use mine</h4>
-                                <p>Lectern is running at <a href="https://lectern.changapp.net">lectern.changapp.net</a>. It's invite-only, so <a href="mailto:chandra@cs.toronto.edu?subject=Lectern%20invitation">send me an email</a> and I'll set you up with an account for your course.</p>
+            <!-- Closing band: one "get started" section, full width like the header -->
+            <section class="post-finale">
+                <div class="post-finale-inner">
+                    <div class="finale-head">
+                        <h2>Get Started with Lectern</h2>
+                        <p class="finale-lead">Lectern is open source and free to use.</p>
+                    </div>
+                    <div class="finale-paths">
+                        <div class="finale-path">
+                            <div class="finale-path-title"><span class="step-number">1</span><h3>Teaching at U of T? Use our server</h3></div>
+                            <p>Lectern is running at <a href="https://lectern.changapp.net">lectern.changapp.net</a>. It's invite-only, so <a href="mailto:chandra@cs.toronto.edu?subject=Lectern%20invitation">send me an email</a> and I'll set you up with an account for your course.</p>
+                            <div class="finale-actions">
+                                <a href="https://lectern.changapp.net" class="btn-primary">Open Lectern</a>
                             </div>
                         </div>
-                        <div class="step-item">
-                            <div class="step-number">2</div>
-                            <div class="step-content">
-                                <h4>Run Your Own Server</h4>
-                                <p>Lectern only needs Python 3 and an HTTPS address. Clone the <a href="https://github.com/chandra-gummaluru/lectern">GitHub repository</a> and run the setup script. It asks a few questions and has you inviting instructors in minutes.</p>
-                                <code class="lt-code">git clone https://github.com/chandra-gummaluru/lectern.git ~/apps/lectern
+                        <div class="finale-path">
+                            <div class="finale-path-title"><span class="step-number">2</span><h3>Run Your Own Server</h3></div>
+                            <p>Lectern only needs Python 3 and an HTTPS address. Clone the repository and run the setup script. It asks a few questions and has you inviting instructors in minutes.</p>
+                            <code class="post-code">git clone https://github.com/chandra-gummaluru/lectern.git ~/apps/lectern
 ~/apps/lectern/new-lectern.sh</code>
+                            <div class="finale-actions">
+                                <a href="https://github.com/chandra-gummaluru/lectern" class="btn-secondary">View on GitHub</a>
                             </div>
                         </div>
                     </div>
-                </div>
-            </section>
-
-            <!-- Call to Action -->
-            <section class="cta-section">
-                <div class="cta-content">
-                    <h2>Try Lectern</h2>
-                    <p>Ready to run your whole course from one place?</p>
-                    <div class="cta-buttons">
-                        <a href="https://github.com/chandra-gummaluru/lectern" class="btn-primary">View on GitHub</a>
-                        <a href="https://lectern.changapp.net" class="btn-secondary">Open Lectern</a>
-                    </div>
-                    <p style="margin-top: 2rem; font-size: 1rem;">
-                        Lectern is open source and free to use. Run it for your department, or ask me for an account on mine.
-                    </p>
-                    <p style="margin-top: 1rem; font-size: 1rem;">
-                        Got a feature in mind? I'd love to hear it. Reach out anytime!
-                    </p>
+                    <p class="finale-foot">Got a feature in mind? I'd love to hear it. Reach out anytime!</p>
                 </div>
             </section>
         </div>

@@ -4,6 +4,8 @@
    CSS Variables & Reset
    ======================================== */
 :root {
+    /* Width of post pages: header, content and closing band all line up to this */
+    --page-width: 1200px;
     /* Hand-drawn marker strokes (three shapes, picked per element) */
     --hl-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M7 7 C45 3 95 6 140 4 C165 3 185 5 197 9 L193 31 C160 35 120 33 80 36 C50 37 22 35 2 32 Z' fill='rgba(255,212,40,0.78)'/%3E%3Cpath d='M14 14 C60 11 120 13 186 11 L185 16 C120 18 62 17 15 19 Z' fill='rgba(255,236,140,0.55)'/%3E%3C/svg%3E");
     --hl-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C30 6 70 8 110 6 C150 4 178 7 199 5 L196 29 C170 33 140 30 100 33 C60 35 30 32 6 34 Z' fill='rgba(255,212,40,0.78)'/%3E%3Cpath d='M10 22 C55 20 120 22 190 19 L189 24 C120 27 55 26 11 27 Z' fill='rgba(255,236,140,0.55)'/%3E%3C/svg%3E");
@@ -1018,11 +1020,19 @@ body {
 /* ========================================
    Footer
    ======================================== */
+/* Footer: one small, quiet line under a thin rule */
 .footer {
-    background: var(--color-primary);
-    color: white;
-    padding: var(--spacing-lg) var(--spacing-md);
-    margin-top: var(--spacing-xl);
+    background: transparent;
+    color: var(--color-text-light);
+    border-top: 1px solid #e6e1d8;
+    padding: 0.9rem var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    font-size: 0.95rem;
+}
+
+/* posts that end with the full-width closing band: footer sits right under it */
+body:has(.post-finale) .footer {
+    margin-top: 0;
 }
 
 /* Home page: hero + footer fit exactly one screen (no scroll) */
@@ -1041,21 +1051,7 @@ body.home .hero {
 
 body.home .footer {
     margin-top: 0;
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: transparent;
-    color: var(--color-text-light);
-}
-
-body.home .footer-text {
-    color: var(--color-text-light);
-}
-
-body.home .footer-link {
-    color: var(--color-text-light);
-}
-
-body.home .footer-link:hover {
-    color: var(--color-text);
+    border-top: none;
 }
 
 .footer-content {
@@ -1067,22 +1063,24 @@ body.home .footer-link:hover {
 }
 
 .footer-text {
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--color-text-light);
 }
 
 .footer-links {
     display: flex;
-    gap: var(--spacing-md);
+    gap: 1.5rem;
 }
 
 .footer-link {
-    color: white;
+    color: var(--color-text-light);
     text-decoration: none;
-    transition: var(--transition-smooth);
+    transition: color 0.2s ease;
 }
 
 .footer-link:hover {
-    color: var(--color-accent-light);
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* ========================================
@@ -1281,3 +1279,22 @@ html:not(.nav-intro) .hero-logo .logo-scribble {
 html:not(.nav-intro) .circle-1 { animation: float 6s ease-in-out infinite !important; }
 html:not(.nav-intro) .circle-2 { animation: float 8s ease-in-out 1s infinite !important; }
 html:not(.nav-intro) .circle-3 { animation: float 7s ease-in-out 2s infinite !important; }
+
+/* ========================================
+   Page helpers
+   ======================================== */
+/* listing pages start below the fixed nav */
+.content-section.page-top { padding-top: 8rem; }
+
+/* CV section icons */
+.cv-icon {
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: -0.25em;
+    margin-right: 0.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

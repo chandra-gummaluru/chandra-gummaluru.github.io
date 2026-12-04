@@ -9,22 +9,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        .tp-hero-art {
-            position: absolute;
-            right: 3%;
-            top: 7.5rem;
-            bottom: 1.5rem;
-            opacity: 0.4;
-            pointer-events: none;
-        }
-        .tp-hero-art img { height: 100%; width: auto; display: block; }
-        @media (max-width: 768px) {
-            .post-hero { padding-top: 9.5rem; }
-            .tp-hero-art { position: static; opacity: 0.35; margin-top: 2rem; }
-            .tp-hero-art img { width: 100%; height: auto; }
-        }
-    </style>
 </head>
 <body>
     <!-- Navigation -->
@@ -51,7 +35,7 @@
             <h1 class="post-hero-title">Teaching Philosophy</h1>
             <p class="post-hero-subtitle">Where Storytelling Meets Learning</p>
         </div>
-        <div class="tp-hero-art" aria-hidden="true">
+        <div class="post-hero-art" aria-hidden="true">
             <img src="../assets/teaching/hero-art.svg" alt="">
         </div>
     </section>
@@ -72,7 +56,7 @@
                 </div>
             </section>
 
-            <img src="./../assets/signature.svg" style="display: block; margin: 2em auto; width: 20%;">
+            <img src="./../assets/signature.svg" class="signature" alt="Signature">
             
            
 

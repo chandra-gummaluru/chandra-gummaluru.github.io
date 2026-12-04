@@ -11,6 +11,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Sketch filter for the feature icons: makes their lines wobble like a pen drawing -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <filter id="icon-sketch" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </svg>
     <!-- Navigation -->
     <nav class="nav-container">
         <div class="nav-content">
@@ -35,11 +42,6 @@
             <h1 class="post-hero-title">Bazaar-AI</h1>
             <p class="post-hero-subtitle">A Reinforcement Learning Playground</p>
         </div>
-        <div class="post-hero-graphic">
-            <div class="graphic-circle"></div>
-            <div class="graphic-square"></div>
-            <div class="graphic-triangle"></div>
-        </div>
     </section>
 
     <!-- Content -->
@@ -49,7 +51,7 @@
             <!-- Introduction -->
             <section class="content-block">
                 <div class="block-content">
-                    <p style="font-size: 1.25rem; line-height: 1.8;">
+                    <p class="lead">
                         As someone who teaches AI, I've always wanted a way to give students hands-on experience with the challenges of training agents while keeping things engaging and fun. That's why I created <strong>Bazaar-AI</strong>, a lightweight simulation framework based on the card game Jaipur that's designed for training and evaluating AI agents.
                     </p>
                 </div>
@@ -59,40 +61,40 @@
             <section class="content-block">
                 <div class="block-content">
                     <h2>What Is Bazaar-AI?</h2>
-                    <p><strong>Bazaar-AI</strong> is a Python-based library built on top of <a href="https://github.com/chandra-gummaluru/arelai" style="color: var(--color-accent); text-decoration: none;">Arelai</a> that faithfully recreates the strategic card game Jaipur. It provides:</p>
+                    <p><strong>Bazaar-AI</strong> is a Python-based library built on top of <a href="https://github.com/chandra-gummaluru/arelai">Arelai</a> that faithfully recreates the strategic card game Jaipur. It provides:</p>
                 </div>
             </section>
 
             <!-- Feature Grid -->
             <section class="feature-grid">
                 <div class="feature-card">
-                    <div class="feature-icon"><svg><use href="../assets/icons.svg#icon-robot"/></svg></div>
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/> <circle cx="9" cy="13" r="1.5"/> <circle cx="15" cy="13" r="1.5"/> <line x1="9" y1="17" x2="15" y2="17"/> <line x1="12" y1="4" x2="12" y2="8"/> <circle cx="12" cy="3" r="1"/> <line x1="4" y1="12" x2="2" y2="12"/> <line x1="22" y1="12" x2="20" y2="12"/></svg></div>
                     <h3>Plug-and-Play Agent Interface</h3>
                     <p>Create custom agents by extending a single class with just two methods.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><svg><use href="../assets/icons.svg#icon-chart"/></svg></div>
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/> <line x1="7" y1="16" x2="7" y2="12"/> <line x1="12" y1="16" x2="12" y2="8"/> <line x1="17" y1="16" x2="17" y2="10"/></svg></div>
                     <h3>Serializable Game Objects</h3>
                     <p>Easily save information by state, action, and/or observation for RL-based algorithms.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><svg><use href="../assets/icons.svg#icon-target"/></svg></div>
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/> <circle cx="12" cy="12" r="5"/> <circle cx="12" cy="12" r="1"/></svg></div>
                     <h3>Custom Reward Functions</h3>
                     <p>Define your own training signals to shape agent behavior.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><svg><use href="../assets/icons.svg#icon-monitor"/></svg></div>
+                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/> <line x1="8" y1="21" x2="16" y2="21"/> <line x1="12" y1="17" x2="12" y2="21"/></svg></div>
                     <h3>Visual Simulator</h3>
                     <p>Tests your agents using a clean, web-based UI.</p>
                 </div>
             </section>
 
             <!-- Video Demo -->
-            <section class="content-block" style="text-align: center;">
-                <video width="100%" autoplay loop muted playsinline style="border: 2px solid var(--color-border); border-radius: 12px; max-width: 900px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
+            <section class="content-block media-block">
+                <video width="100%" autoplay loop muted playsinline class="media-frame">
                     <source src="../assets/bazaar_ai_demo.mp4" type="video/mp4">
                 </video>
-                <p style="margin-top: 1rem; color: var(--color-text-light); font-style: italic;">
+                <p class="media-caption">
                     Watch agents compete in the visual simulator
                 </p>
             </section>
@@ -105,7 +107,7 @@
 
             <!-- Why Jaipur -->
             <section class="content-block alt-block">
-                <div class="block-icon"><svg><use href="../assets/icons.svg#icon-target"/></svg></div>
+                <div class="block-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/> <circle cx="12" cy="12" r="5"/> <circle cx="12" cy="12" r="1"/></svg></div>
                 <div class="block-content">
                     <h2>Why Jaipur?</h2>
                     <p>Jaipur is an ideal game for AI research and education because it captures many challenges found in real-world decision-making, including:</p>
@@ -141,17 +143,24 @@
                         </div>
                     </div>
 
-                    <p style="margin-top: 2rem;">These features make Jaipur an excellent testbed for algorithms that need to handle complex, strategic environments.</p>
+                    <p class="space-above">These features make Jaipur an excellent testbed for algorithms that need to handle complex, strategic environments.</p>
                 </div>
             </section>
 
-            <!-- Getting Started -->
-            <section class="content-block highlight-block">
-                <div class="block-icon"><svg><use href="../assets/icons.svg#icon-rocket"/></svg></div>
-                <div class="block-content">
-                    <h2>Getting Started</h2>
+            <!-- Closing band: one "get started" section, full width like the header -->
+            <section class="post-finale">
+                <div class="post-finale-inner">
+                    <div class="finale-head">
+                        <h2>Get Started with Bazaar-AI</h2>
+                        <p class="finale-lead">The complete project is open source and available on GitHub.</p>
+                        <div class="finale-actions">
+                            <a href="https://github.com/chandra-gummaluru/bazaar_ai" class="btn-primary">Bazaar-AI on GitHub</a>
+                            <a href="https://github.com/chandra-gummaluru/arelai" class="btn-secondary">Arelai (base library)</a>
+                        </div>
+                    </div>
+                    <div class="finale-tutorial block-content">
                     
-                    <h3 style="margin-top: 2rem; font-size: 1.5rem; color: var(--color-secondary);">1. Installation</h3>
+                    <h3 class="block-subhead">1. Installation</h3>
                     <p>First, clone the repository:</p>
                     
                     <div class="code-showcase">
@@ -162,7 +171,7 @@
                         <pre><code>git clone https://github.com/chandra-gummaluru/bazaar-ai.git</code></pre>
                     </div>
 
-                    <h3 style="margin-top: 2rem; font-size: 1.5rem; color: var(--color-secondary);">2. Try the Demo</h3>
+                    <h3 class="block-subhead">2. Try the Demo</h3>
                     <p>Run a game between the built-in agents:</p>
                     
                     <div class="code-showcase">
@@ -176,8 +185,8 @@ bash launch-bazaar-ai</code></pre>
 
                     <p>This will start a local web server and open your browser to the UI. You can select different agents and watch them compete.</p>
 
-                    <h3 style="margin-top: 2rem; font-size: 1.5rem; color: var(--color-secondary);">3. Build Your Own Agent</h3>
-                    <p>Create a directory to store your agents called <code style="background: #f5f5f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: var(--font-mono); font-size: 1rem;">agents</code>. Create a new file in <code style="background: #f5f5f5; padding: 0.2rem 0.4rem; border-radius: 3px; font-family: var(--font-mono); font-size: 1rem;">agents/my_agent.py</code>:</p>
+                    <h3 class="block-subhead">3. Build Your Own Agent</h3>
+                    <p>Create a directory to store your agents called <code>agents</code>. Create a new file in <code>agents/my_agent.py</code>:</p>
                     
                     <div class="code-showcase">
                         <div class="code-header">
@@ -200,25 +209,9 @@ class MyAgent(Trader):
         pass  # No learning yet</code></pre>
                     </div>
 
-                    <p style="margin-top: 1.5rem;">Then test it in the UI by selecting it from the dropdown menu.</p>
-                </div>
-            </section>
-
-            <!-- Source Code -->
-            <section class="cta-section">
-                <div class="cta-content">
-                    <h2>Source Code</h2>
-                    <p>The complete project is open source and available on GitHub:</p>
-                    <div class="cta-buttons">
-                        <a href="https://github.com/chandra-gummaluru/arelai" class="btn-primary">Base Library (Arelai)</a>
-                        <a href="https://github.com/chandra-gummaluru/bazaar_ai" class="btn-secondary">Core Library (Bazaar-AI)</a>
+                    <p class="space-above">Then test it in the UI by selecting it from the dropdown menu.</p>
                     </div>
-                    <p style="margin-top: 2rem; font-size: 1rem;">
-                        Whether you're teaching a course on AI, or just want to build a game-playing agent for fun, Bazaar-AI provides an accessible and engaging platform to get started.
-                    </p>
-                    <p style="margin-top: 1rem; font-size: 1rem;">
-                        Have ideas for improvements or new features? Found a bug? I'd love to hear from you—feel free to open an issue or reach out directly!
-                    </p>
+                    <p class="finale-foot">Have ideas for improvements or new features? Found a bug? I'd love to hear from you. Feel free to open an issue or reach out directly!</p>
                 </div>
             </section>
 
