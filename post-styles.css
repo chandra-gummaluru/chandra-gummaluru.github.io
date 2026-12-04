@@ -977,28 +977,28 @@ body.widget-page .nav-link {
     border: 1px solid #dcd8cf;
     border-radius: 4px;
 }
+/* captions set like a LaTeX figure caption: small, centred, "Figure 1:" in the text colour */
 .post-figure figcaption {
-    margin-top: 0.6rem;
-    font-size: 1rem;
+    margin: 0.7rem auto 0;
+    max-width: 46rem;
+    font-size: 0.95rem;
     line-height: 1.45;
     color: var(--color-text-light);
-    text-align: left;
+    text-align: center;
 }
 
-/* "Figure 1." in small caps, like a caption in a paper */
 .fig-num {
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.05em;
+    color: var(--color-text);
     font-weight: 600;
-    color: var(--color-primary);
-    margin-right: 0.15em;
+    margin-right: 0.2em;
 }
 .inline-img { max-width: 100%; border-radius: 8px; }
 
 /* a demo video, shown as a numbered figure like the screenshots */
+/* a demo video, shown as a numbered figure across the full content width */
 .post-video {
-    max-width: var(--media-width, 900px);
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
 }
 
 .post-video .post-shot {
