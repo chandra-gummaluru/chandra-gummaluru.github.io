@@ -2,7 +2,7 @@
 title: Interactive Teaching Widgets
 date: February 2, 2026
 category: Collection
-page: projects
+page: teaching
 cover: assets/img-cover_widgets.svg
 size: medium
 link_label: View Collection

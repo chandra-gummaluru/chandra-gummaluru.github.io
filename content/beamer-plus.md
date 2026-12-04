@@ -2,7 +2,7 @@
 title: "Beamer+: Interactive Presentations"
 date: April 21, 2025
 category: Tool
-page: projects
+page: teaching
 cover: assets/img-cover-beamer_plus.png
 size: large
 link_label: View Project

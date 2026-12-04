@@ -220,7 +220,6 @@ def build_post_page(meta, body_html):
         <div class="footer-content">
             <p class="footer-text">&copy; 2025 Chandra Gummaluru</p>
             <div class="footer-links">
-                <a href="mailto:chandra@cs.toronto.edu" class="footer-link">Email</a>
                 <a href="https://github.com/chandra-gummaluru" class="footer-link">GitHub</a>
                 <a href="#" class="footer-link">Google Scholar</a>
             </div>
@@ -250,7 +249,7 @@ def build_card(meta, slug):
                         <span class="card-badge">{category}</span>
                         <span class="blog-post-date">{date}</span>
                     </div>
-                    <h3 class="blog-post-title">{title}</h3>
+                    <h3 class="blog-post-title"><span class="title-ink">{title}</span></h3>
                     <p class="blog-post-excerpt">
                         {excerpt}
                     </p>
@@ -268,7 +267,7 @@ def build_card(meta, slug):
                     <div class="card-image" style="{img_style}"></div>
                     <div class="card-content">
                         <div class="card-badge">{category}</div>
-                        <h3 class="card-title">{title}</h3>
+                        <h3 class="card-title"><span class="title-ink">{title}</span></h3>
                         <p class="card-date">{date}</p>
                         <p class="card-excerpt">
                             {excerpt}

@@ -2,7 +2,7 @@
 title: "Lectern: Course Pages, Grades and Exams"
 date: November 2026
 category: Tool
-page: projects
+page: teaching
 cover: assets/lectern/lectern-cover.jpg
 size: large
 link_label: View Project
