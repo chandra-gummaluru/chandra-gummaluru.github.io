@@ -3,7 +3,7 @@ title: "Beamer+: Interactive Presentations"
 date: April 21, 2025
 category: Tool
 page: teaching
-cover: assets/img-cover-beamer_plus.png
+cover: assets/beamer-plus/beamer-plus-cover.jpg
 size: large
 link_label: View Project
 excerpt: Breaking the static nature of traditional slides with dynamic, interactive presentations.
