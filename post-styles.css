@@ -978,13 +978,33 @@ body.widget-page .nav-link {
     border-radius: 4px;
 }
 .post-figure figcaption {
-    margin-top: 0.75rem;
-    font-size: 0.95rem;
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    line-height: 1.45;
     color: var(--color-text-light);
-    text-align: center;
-    font-style: italic;
+    text-align: left;
+}
+
+/* "Figure 1." in small caps, like a caption in a paper */
+.fig-num {
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-right: 0.15em;
 }
 .inline-img { max-width: 100%; border-radius: 8px; }
+
+/* a demo video, shown as a numbered figure like the screenshots */
+.post-video {
+    max-width: var(--media-width, 900px);
+    margin: 0 auto;
+}
+
+.post-video .post-shot {
+    max-width: 100%;
+    background: #fbf5ec;
+}
 
 /* two screenshots side by side, using the full page width */
 .shot-pair {
