@@ -213,38 +213,44 @@ body {
     flex-wrap: wrap;
 }
 
+/* Sketched buttons: pen-drawn outline; the primary is also highlighted */
 .btn-primary, .btn-secondary {
     display: inline-flex;
     align-items: center;
-    padding: 0.875rem 1.75rem;
-    border-radius: 8px;
+    padding: 0.7rem 1.6rem 0.8rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    color: var(--color-primary);
+    font-family: var(--font-serif);
     font-weight: 600;
+    font-size: 1.15rem;
     text-decoration: none;
-    transition: var(--transition-smooth);
-    font-size: 1rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .btn-primary {
-    background: var(--color-accent);
-    color: white;
-    border: 2px solid var(--color-accent);
-}
-
-.btn-primary:hover {
-    background: var(--color-accent-light);
-    border-color: var(--color-accent-light);
-    box-shadow: 0 4px 12px rgba(74, 85, 104, 0.3);
+    background: rgba(255, 221, 64, 0.6);
+    transform: rotate(1deg);
 }
 
 .btn-secondary {
     background: transparent;
-    color: var(--color-accent);
-    border: 2px solid var(--color-accent);
+    transform: rotate(-1deg);
+}
+
+.btn-primary:hover {
+    background: rgba(255, 221, 64, 0.85);
+    transform: rotate(0deg);
 }
 
 .btn-secondary:hover {
-    background: var(--color-accent);
-    color: white;
+    background: rgba(255, 221, 64, 0.3);
+    transform: rotate(0deg);
+}
+
+.btn-primary:focus-visible, .btn-secondary:focus-visible {
+    outline: 2px dashed var(--color-primary);
+    outline-offset: 4px;
 }
 
 .hero-details {
@@ -449,21 +455,27 @@ body {
 
 .card-link {
     display: inline-flex;
+    align-self: flex-start;
     align-items: center;
-    color: var(--color-accent);
-    text-decoration: none;
-    font-weight: 600;
-    transition: var(--transition-smooth);
     gap: 0.5rem;
+    padding: 0.35rem 1rem 0.45rem;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transform: rotate(-0.75deg);
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .card-link::after {
     content: '→';
-    transition: var(--transition-smooth);
+    transition: transform 0.2s ease;
 }
 
 .card-link:hover {
-    color: var(--color-accent-light);
+    background: rgba(255, 221, 64, 0.6);
+    transform: rotate(0deg);
 }
 
 .card-link:hover::after {
