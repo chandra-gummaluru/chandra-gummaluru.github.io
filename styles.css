@@ -348,8 +348,8 @@ body {
 }
 
 /* second pass starts as the first one ends; on leaving, they undo in reverse */
-:is(.btn-primary, .btn-secondary, .card-link):is(:hover, :focus-visible)::after,
-:is(.btn-primary, .btn-secondary, .card-link):not(:hover, :focus-visible)::before {
+:is(.btn-primary, .btn-secondary):is(:hover, :focus-visible)::after,
+:is(.btn-primary, .btn-secondary):not(:hover, :focus-visible)::before {
     transition-delay: 0.18s;
 }
 
@@ -650,6 +650,19 @@ body {
 
 .card-link:hover {
     transform: rotate(0deg);
+}
+
+/* Card buttons are small, so one broad stroke fills them,
+   the same shape as the category tag above the title */
+.card-link::before {
+    top: 0.1rem;
+    height: auto;
+    bottom: 0.1rem;
+    transition-duration: 0.3s;
+}
+
+.card-link::after {
+    content: none;
 }
 
 
@@ -1283,6 +1296,12 @@ body.home .footer {
 .card:hover .title-ink, .card-with-image:hover .title-ink,
 .blog-post:hover .title-ink, .project-card:hover .title-ink {
     background-size: 100% 0.6em;
+}
+
+/* One highlight at a time: on reaching the card's button, the marker
+   lifts off the title and colours the button instead */
+:is(.card, .card-with-image, .project-card):has(.card-link:hover) .title-ink {
+    background-size: 0% 0.6em;
 }
 
 @media (prefers-reduced-motion: reduce) {
