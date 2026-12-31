@@ -280,7 +280,7 @@ body {
     margin: -0.4rem;
 }
 
-/* Sketched buttons: pen-drawn outline; the primary is also highlighted */
+/* Sketched buttons: pen-drawn outline, coloured in with a marker on hover */
 .btn-primary, .btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -296,12 +296,10 @@ body {
 }
 
 .btn-primary {
-    background: rgba(255, 221, 64, 0.35);
     transform: rotate(1deg);
 }
 
 .btn-secondary {
-    background: transparent;
     transform: rotate(-1deg);
 }
 
@@ -309,48 +307,32 @@ body {
     transform: rotate(0deg);
 }
 
-/* On hover a highlighter colours the button in with two overlapping passes:
-   left to right along the top, then back right to left along the bottom */
+/* On hover one broad marker stroke sweeps across the button. Every button
+   does the same; the stroke matches the category tags on the cards */
 .btn-primary, .btn-secondary, .card-link {
     position: relative;
     isolation: isolate;
 }
 
-:is(.btn-primary, .btn-secondary, .card-link)::before,
-:is(.btn-primary, .btn-secondary, .card-link)::after {
+:is(.btn-primary, .btn-secondary, .card-link)::before {
     content: '';
     position: absolute;
     z-index: -1;
-    left: 0.3rem;
-    right: 0.3rem;
-    height: 64%;
+    inset: 0.1rem 0.3rem;
     background: var(--hl-a) center / 100% 100% no-repeat;
     pointer-events: none;
-    transition: clip-path 0.2s ease-in-out;
-}
-
-:is(.btn-primary, .btn-secondary, .card-link)::before {
-    top: 0;
     transform: rotate(-0.6deg);
     clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.3s ease-in-out;
 }
 
-:is(.btn-primary, .btn-secondary, .card-link)::after {
-    bottom: 0;
+.btn-secondary::before {
     background-image: var(--hl-c);
     transform: rotate(0.5deg);
-    clip-path: inset(0 0 0 100%);
 }
 
-:is(.btn-primary, .btn-secondary, .card-link):is(:hover, :focus-visible)::before,
-:is(.btn-primary, .btn-secondary, .card-link):is(:hover, :focus-visible)::after {
+:is(.btn-primary, .btn-secondary, .card-link):is(:hover, :focus-visible)::before {
     clip-path: inset(0 0 0 0);
-}
-
-/* second pass starts as the first one ends; on leaving, they undo in reverse */
-:is(.btn-primary, .btn-secondary):is(:hover, :focus-visible)::after,
-:is(.btn-primary, .btn-secondary):not(:hover, :focus-visible)::before {
-    transition-delay: 0.18s;
 }
 
 .btn-primary:focus-visible, .btn-secondary:focus-visible {
@@ -650,19 +632,6 @@ body {
 
 .card-link:hover {
     transform: rotate(0deg);
-}
-
-/* Card buttons are small, so one broad stroke fills them,
-   the same shape as the category tag above the title */
-.card-link::before {
-    top: 0.1rem;
-    height: auto;
-    bottom: 0.1rem;
-    transition-duration: 0.3s;
-}
-
-.card-link::after {
-    content: none;
 }
 
 
@@ -1271,8 +1240,8 @@ body.home .footer {
 }
 
 /* ========================================
-   Card hover: no lift or shadow. A highlighter stroke
-   sweeps under the title, and the category tag
+   Card hover: no lift or shadow. On cards without a button a
+   highlighter stroke sweeps under the title, and the category tag
    (a highlighter label on the cover) straightens.
    ======================================== */
 .card, .card-with-image, .blog-post, .project-card {
@@ -1293,15 +1262,9 @@ body.home .footer {
 :is(.card, .card-with-image, .blog-post):nth-child(3n+2) .title-ink { --hl: var(--hl-c); }
 :is(.card, .card-with-image, .blog-post):nth-child(3n+3) .title-ink { --hl: var(--hl-b); }
 
-.card:hover .title-ink, .card-with-image:hover .title-ink,
-.blog-post:hover .title-ink, .project-card:hover .title-ink {
+/* only on cards without a button; otherwise the button gets the highlight */
+:is(.card, .card-with-image, .blog-post, .project-card):not(:has(.card-link)):hover .title-ink {
     background-size: 100% 0.6em;
-}
-
-/* One highlight at a time: on reaching the card's button, the marker
-   lifts off the title and colours the button instead */
-:is(.card, .card-with-image, .project-card):has(.card-link:hover) .title-ink {
-    background-size: 0% 0.6em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1317,8 +1280,7 @@ body.home .footer {
     }
 
     .nav-link::after, .card-badge, .title-ink, .section-title::after,
-    :is(.btn-primary, .btn-secondary, .card-link)::before,
-    :is(.btn-primary, .btn-secondary, .card-link)::after {
+    :is(.btn-primary, .btn-secondary, .card-link)::before {
         transition: none;
     }
 }
