@@ -822,9 +822,21 @@ body.widget-page .nav-container {
     animation: none;
 }
 
+/* (same width as everywhere else, so the name stays put) */
 body.widget-page .nav-content {
-    max-width: none;
     padding: 0.45rem 16px;
+}
+
+/* The widget runs to the window's edge, so no scrollbar space is kept here;
+   the nav alone allows for it (12px, as set in styles.css) */
+html:has(body.widget-page) {
+    scrollbar-gutter: auto;
+}
+
+@supports selector(::-webkit-scrollbar) {
+    @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+        body.widget-page .nav-container { padding-right: 12px; }
+    }
 }
 
 body.widget-page .logo {

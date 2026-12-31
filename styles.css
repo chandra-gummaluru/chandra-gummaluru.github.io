@@ -48,6 +48,9 @@
 html {
     scroll-behavior: smooth;
     font-size: 18px;
+    /* Always leave room for the scrollbar, so the centred header doesn't
+       shift sideways between pages that scroll and pages that don't */
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -90,9 +93,9 @@ body {
 }
 
 .nav-content {
-    max-width: 1300px;
+    max-width: calc(1300px + 32px);
     margin: 0 auto;
-    padding: 1.5rem 0rem;
+    padding: 1.5rem 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -289,11 +292,11 @@ body {
     font-weight: 600;
     font-size: 1.15rem;
     text-decoration: none;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
 .btn-primary {
-    background: rgba(255, 221, 64, 0.6);
+    background: rgba(255, 221, 64, 0.35);
     transform: rotate(1deg);
 }
 
@@ -302,14 +305,52 @@ body {
     transform: rotate(-1deg);
 }
 
-.btn-primary:hover {
-    background: rgba(255, 221, 64, 0.85);
+.btn-primary:hover, .btn-secondary:hover {
     transform: rotate(0deg);
 }
 
-.btn-secondary:hover {
-    background: rgba(255, 221, 64, 0.3);
-    transform: rotate(0deg);
+/* On hover a highlighter colours the button in with two overlapping passes:
+   left to right along the top, then back right to left along the bottom */
+.btn-primary, .btn-secondary, .card-link {
+    position: relative;
+    isolation: isolate;
+}
+
+:is(.btn-primary, .btn-secondary, .card-link)::before,
+:is(.btn-primary, .btn-secondary, .card-link)::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0.3rem;
+    right: 0.3rem;
+    height: 64%;
+    background: var(--hl-a) center / 100% 100% no-repeat;
+    pointer-events: none;
+    transition: clip-path 0.2s ease-in-out;
+}
+
+:is(.btn-primary, .btn-secondary, .card-link)::before {
+    top: 0;
+    transform: rotate(-0.6deg);
+    clip-path: inset(0 100% 0 0);
+}
+
+:is(.btn-primary, .btn-secondary, .card-link)::after {
+    bottom: 0;
+    background-image: var(--hl-c);
+    transform: rotate(0.5deg);
+    clip-path: inset(0 0 0 100%);
+}
+
+:is(.btn-primary, .btn-secondary, .card-link):is(:hover, :focus-visible)::before,
+:is(.btn-primary, .btn-secondary, .card-link):is(:hover, :focus-visible)::after {
+    clip-path: inset(0 0 0 0);
+}
+
+/* second pass starts as the first one ends; on leaving, they undo in reverse */
+:is(.btn-primary, .btn-secondary, .card-link):is(:hover, :focus-visible)::after,
+:is(.btn-primary, .btn-secondary, .card-link):not(:hover, :focus-visible)::before {
+    transition-delay: 0.18s;
 }
 
 .btn-primary:focus-visible, .btn-secondary:focus-visible {
@@ -603,12 +644,11 @@ body {
     font-weight: 600;
     text-decoration: none;
     transform: rotate(-0.75deg);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
 
 .card-link:hover {
-    background: rgba(255, 221, 64, 0.6);
     transform: rotate(0deg);
 }
 
@@ -1257,7 +1297,9 @@ body.home .footer {
         stroke-dashoffset: 0;
     }
 
-    .nav-link::after, .card-badge, .title-ink, .section-title::after {
+    .nav-link::after, .card-badge, .title-ink, .section-title::after,
+    :is(.btn-primary, .btn-secondary, .card-link)::before,
+    :is(.btn-primary, .btn-secondary, .card-link)::after {
         transition: none;
     }
 }
